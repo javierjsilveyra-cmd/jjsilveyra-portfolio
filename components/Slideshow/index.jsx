@@ -33,13 +33,17 @@ function ZoomHint() {
 export default function Slideshow(props) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedPainting, setSelectedPainting] = useState();
+  const [selectedImageUrl, setSelectedImageUrl] = useState();
 
   const handleToggle = () => {
     setIsModalOpen(!isModalOpen);
   };
 
-  const handleImageClick = (slide) => {
+  const handleImageClick = (slide, displayedImageUrl) => {
     setSelectedPainting(slide);
+    // Reuse the exact URL already rendered in the gallery so the browser cache
+    // can serve the modal image immediately instead of downloading it again.
+    setSelectedImageUrl(displayedImageUrl);
     setIsModalOpen(true);
   };
 
@@ -47,6 +51,7 @@ export default function Slideshow(props) {
     <>
       <PaintingModal
         selectedPaint={selectedPainting}
+        imageSrc={selectedImageUrl}
         isOpen={isModalOpen}
         handleToggle={handleToggle}
       />
@@ -68,37 +73,43 @@ export default function Slideshow(props) {
           centeredSlides
           loop
         >
-          {props.slides.map((slide, index) => (
-            <SwiperSlide className={styles.swiperSlide} key={slide.title + "_slide"}>
-              <div className={styles.imageButton}>
-                <img
-                  className={styles.swiperImage}
-                  src={getOptimizedImageUrl(slide.image.url)}
-                  alt={slide.title}
-                  loading={index === 0 ? "eager" : "lazy"}
-                  decoding="async"
-                  onClick={() => handleImageClick(slide)}
-                />
-                <ZoomHint />
-              </div>
-            </SwiperSlide>
-          ))}
+          {props.slides.map((slide, index) => {
+            const imageUrl = getOptimizedImageUrl(slide.image.url);
+            return (
+              <SwiperSlide className={styles.swiperSlide} key={slide.title + "_slide"}>
+                <div className={styles.imageButton}>
+                  <img
+                    className={styles.swiperImage}
+                    src={imageUrl}
+                    alt={slide.title}
+                    loading={index === 0 ? "eager" : "lazy"}
+                    decoding="async"
+                    onClick={() => handleImageClick(slide, imageUrl)}
+                  />
+                  <ZoomHint />
+                </div>
+              </SwiperSlide>
+            );
+          })}
         </Swiper>
       </div>
       <div className={styles.mobileSlideshow}>
-        {props.slides.map((slide, index) => (
-          <div className={styles.imageButton} key={slide.title + "_slide_img"}>
-            <img
-              className={styles.swiperImage}
-              src={getOptimizedImageUrl(slide.image.url, 900)}
-              alt={slide.title}
-              loading={index === 0 ? "eager" : "lazy"}
-              decoding="async"
-              onClick={() => handleImageClick(slide)}
-            />
-            <ZoomHint />
-          </div>
-        ))}
+        {props.slides.map((slide, index) => {
+          const imageUrl = getOptimizedImageUrl(slide.image.url, 900);
+          return (
+            <div className={styles.imageButton} key={slide.title + "_slide_img"}>
+              <img
+                className={styles.swiperImage}
+                src={imageUrl}
+                alt={slide.title}
+                loading={index === 0 ? "eager" : "lazy"}
+                decoding="async"
+                onClick={() => handleImageClick(slide, imageUrl)}
+              />
+              <ZoomHint />
+            </div>
+          );
+        })}
       </div>
     </>
   );

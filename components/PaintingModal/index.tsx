@@ -9,6 +9,7 @@ import styles from "./index.module.css";
 
 interface PaintingModalProps {
   selectedPaint?: Painting;
+  imageSrc?: string;
   isOpen: boolean;
   handleToggle: any;
 }
@@ -16,11 +17,11 @@ interface PaintingModalProps {
 export default function PaintingModal(props: PaintingModalProps) {
   const [imageFailed, setImageFailed] = useState(false);
   const imageUrl = props.selectedPaint?.image.url;
-  const sourceUrl = imageUrl
+  const sourceUrl = props.imageSrc || (imageUrl
     ? imageUrl.startsWith("http")
       ? imageUrl
       : `https:${imageUrl}`
-    : undefined;
+    : undefined);
 
   React.useEffect(() => {
     setImageFailed(false);

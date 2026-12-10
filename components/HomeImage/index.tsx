@@ -19,7 +19,7 @@ function HomeImage({ homeImage }: HomeImageProps) {
       objectFit="cover"
       src={"https:" + homeImage.fields.file.url}
       alt="home"
-      objectPosition={mobile ? "70%" : "center"}
+      objectPosition={mobile ? "80%" : "center"}
     />
   );
 }

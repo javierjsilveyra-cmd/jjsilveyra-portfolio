@@ -11,6 +11,14 @@ import "swiper/css/pagination";
 import styles from "./index.module.css";
 import PaintingModal from "../PaintingModal";
 
+const getOptimizedImageUrl = (imageUrl, width = 1200) => {
+  const url = new URL(`https:${imageUrl}`);
+  url.searchParams.set("fm", "webp");
+  url.searchParams.set("q", "75");
+  url.searchParams.set("w", String(width));
+  return url.toString();
+};
+
 export default function Slideshow(props) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedPainting, setSelectedPainting] = useState();
@@ -51,32 +59,32 @@ export default function Slideshow(props) {
           centeredSlides
           loop
         >
-          {props.slides.map((slide) => {
-            return (
-              <SwiperSlide className={styles.swiperSlide} key={slide.title + "_slide"}>
-                <img
-                  className={styles.swiperImage}
-                  src={"https:" + slide.image.url}
-                  alt={slide.title}
-                  onClick={() => handleImageClick(slide)}
-                />
-              </SwiperSlide>
-            );
-          })}
+          {props.slides.map((slide, index) => (
+            <SwiperSlide className={styles.swiperSlide} key={slide.title + "_slide"}>
+              <img
+                className={styles.swiperImage}
+                src={getOptimizedImageUrl(slide.image.url)}
+                alt={slide.title}
+                loading={index === 0 ? "eager" : "lazy"}
+                decoding="async"
+                onClick={() => handleImageClick(slide)}
+              />
+            </SwiperSlide>
+          ))}
         </Swiper>
       </div>
       <div className={styles.mobileSlideshow}>
-        {props.slides.map((slide) => {
-          return (
-            <img
-              key={slide.title + "_slide_img"}
-              className={styles.swiperImage}
-              src={"https:" + slide.image.url}
-              alt={slide.title}
-              onClick={() => handleImageClick(slide)}
-            />
-          );
-        })}
+        {props.slides.map((slide, index) => (
+          <img
+            key={slide.title + "_slide_img"}
+            className={styles.swiperImage}
+            src={getOptimizedImageUrl(slide.image.url, 900)}
+            alt={slide.title}
+            loading={index === 0 ? "eager" : "lazy"}
+            decoding="async"
+            onClick={() => handleImageClick(slide)}
+          />
+        ))}
       </div>
     </>
   );

@@ -1,9 +1,6 @@
 import * as React from "react";
-import { Box } from "@mui/material";
-import { Button } from "@mui/material";
-import { Painting } from "../../types";
 import { Modal } from "@mui/material";
-import Image from "next/image";
+import { Painting } from "../../types";
 import Zoom from "react-medium-image-zoom";
 import "react-medium-image-zoom/dist/styles.css";
 
@@ -16,6 +13,17 @@ interface PaintingModalProps {
 }
 
 export default function PaintingModal(props: PaintingModalProps) {
+  const imageUrl = props.selectedPaint?.image.url;
+  const optimizedImageUrl = imageUrl
+    ? (() => {
+        const url = new URL(`https:${imageUrl}`);
+        url.searchParams.set("fm", "webp");
+        url.searchParams.set("q", "85");
+        url.searchParams.set("w", "1600");
+        return url.toString();
+      })()
+    : undefined;
+
   return (
     <Modal
       className={styles.modalContainer}
@@ -29,8 +37,10 @@ export default function PaintingModal(props: PaintingModalProps) {
             <img
               data-aos="fade-in"
               className={styles.image}
-              alt=""
-              src={"https:" + props.selectedPaint?.image.url}
+              alt={props.selectedPaint?.title || ""}
+              src={optimizedImageUrl}
+              loading="eager"
+              decoding="async"
             />
           </Zoom>
         </div>
@@ -40,13 +50,9 @@ export default function PaintingModal(props: PaintingModalProps) {
           <p className={styles.paintSize}>{props.selectedPaint?.size}</p>
           <p className={styles.paintYear}>{props.selectedPaint?.year}</p>
           {props.selectedPaint?.isAvailable ? (
-            <>
-              <p className={styles.available}>DISPONIBLE</p>
-            </>
+            <p className={styles.available}>DISPONIBLE</p>
           ) : (
-            <>
-              <p className={styles.sold}>VENDIDO</p>
-            </>
+            <p className={styles.sold}>VENDIDO</p>
           )}
         </div>
       </div>

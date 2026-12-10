@@ -1,21 +1,21 @@
 
 .modalContainer {
-  outline: 0,
+  outline: 0;
 }
 
 .modalBody {
   position: absolute;
-  top:50%;
+  top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   background-color: white;
+  color: #1a1a1a;
   display: flex;
   align-items: center;
   justify-content: center;
   min-width: 65vw;
   min-height: 70vh;
 }
-
 
 .modal:focus {
   outline: none !important;
@@ -27,6 +27,7 @@
   text-align: center;
   align-items: center;
   width: 50%;
+  color: #1a1a1a;
 }
 
 .imageContainer {
@@ -48,23 +49,24 @@
 .paintTitle {
   font-size: 48px;
   margin: 10px 0;
+  color: #1a1a1a;
 }
 
 .paintType {
   font-size: 24px;
   margin: 0;
-  
+  color: #1a1a1a;
 }
 
 .paintSize {
   font-size: 20px;
   margin: 0;
-  
+  color: #1a1a1a;
 }
 
 .paintYear {
   font-size: 20px;
-  color: gray;
+  color: #666;
   margin: 0;
 }
 
@@ -72,6 +74,7 @@
   font-size: 16px;
   padding: 5px;
   background-color: rgb(211, 240, 188);
+  color: #1a1a1a;
   width: 150px;
   border-radius: 5%;
 }
@@ -80,7 +83,8 @@
   font-size: 16px;
   padding: 5px;
   background-color: rgb(255, 160, 160);
-  width: 150px; 
+  color: #1a1a1a;
+  width: 150px;
   border-radius: 5%;
 }
 
@@ -91,7 +95,7 @@
   .infoContainer {
     width: 90%;
   }
-  
+
   .imageContainer {
     width: 90%;
     padding: 25px;
@@ -100,5 +104,4 @@
   .paintTitle {
     font-size: 34px;
   }
-  
 }

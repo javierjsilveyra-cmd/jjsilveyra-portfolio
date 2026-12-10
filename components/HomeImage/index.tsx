@@ -1,7 +1,6 @@
 import { Asset } from "contentful";
 import React from "react";
 import Image from "next/image";
-import { getHomeImage } from "../../services/api";
 import styles from "./index.module.css";
 import useMediaQuery from "@mui/material/useMediaQuery";
 
@@ -20,8 +19,8 @@ function HomeImage({ homeImage }: HomeImageProps) {
       objectFit="cover"
       src={"https:" + homeImage.fields.file.url}
       alt="home"
-      objectPosition={mobile ? "70%" : "center"}
-    ></Image>
+      objectPosition={mobile ? "30%" : "center"}
+    />
   );
 }
 

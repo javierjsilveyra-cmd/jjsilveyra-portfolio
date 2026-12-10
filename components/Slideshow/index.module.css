@@ -19,7 +19,17 @@
   background-color: #000000;
 }
 
+.imageButton {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
 .swiperImage {
+  display: block;
   margin-top: 16px;
   margin-bottom: 16px;
   width: 100%;
@@ -34,6 +44,30 @@
   filter: brightness(85%);
 }
 
+.zoomHint {
+  position: absolute;
+  right: 12px;
+  bottom: 24px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: #fff;
+  background: rgb(0 0 0 / 48%);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.78;
+}
+
+.zoomHint svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
 @media (max-width: 720px) {
   .mobileSlideshow {
     display: flex;
@@ -41,12 +75,19 @@
     gap: 12px;
     padding: 12px;
   }
+
   .slideshowContainer {
     display: none;
   }
+
   .swiperImage {
     margin-top: 0;
     margin-bottom: 0;
     height: 300px;
+  }
+
+  .zoomHint {
+    right: 10px;
+    bottom: 10px;
   }
 }

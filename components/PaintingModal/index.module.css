@@ -1,5 +1,4 @@
-
-.modalContainer {
+ .modalContainer {
   outline: 0;
 }
 
@@ -13,8 +12,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 65vw;
+  width: min(90vw, 1200px);
+  max-height: 90vh;
   min-height: 70vh;
+  overflow: auto;
 }
 
 .modal:focus {
@@ -28,22 +29,58 @@
   align-items: center;
   width: 50%;
   color: #1a1a1a;
+  padding: 24px;
 }
 
 .imageContainer {
+  position: relative;
   width: 50%;
-  height: 100%;
+  max-height: 80vh;
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 25px;
-  padding-right: 0;
+  box-sizing: border-box;
 }
 
 .image {
+  display: block;
   object-fit: contain;
-  max-height: 100%;
+  width: auto;
+  height: auto;
+  max-height: 75vh;
   max-width: 100%;
+  cursor: zoom-in;
+}
+
+.imageError {
+  color: #555;
+  text-align: center;
+}
+
+.zoomHint {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  color: #fff;
+  background: rgb(0 0 0 / 55%);
+  border-radius: 20px;
+  font: 12px/1.2 Arial, sans-serif;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.zoomHint svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
 }
 
 .paintTitle {
@@ -91,14 +128,24 @@
 @media (max-width: 600px) {
   .modalBody {
     flex-direction: column;
+    width: 92vw;
+    min-height: 0;
+    padding: 12px;
   }
+
   .infoContainer {
     width: 90%;
+    padding: 12px;
   }
 
   .imageContainer {
-    width: 90%;
-    padding: 25px;
+    width: 100%;
+    max-height: 55vh;
+    padding: 12px;
+  }
+
+  .image {
+    max-height: 50vh;
   }
 
   .paintTitle {

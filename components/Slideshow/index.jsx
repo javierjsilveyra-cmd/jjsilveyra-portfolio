@@ -19,6 +19,17 @@ const getOptimizedImageUrl = (imageUrl, width = 1200) => {
   return url.toString();
 };
 
+function ZoomHint() {
+  return (
+    <span className={styles.zoomHint} aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false">
+        <circle cx="10.8" cy="10.8" r="6.3" />
+        <path d="m15.4 15.4 5 5M10.8 7.5v6.6M7.5 10.8h6.6" />
+      </svg>
+    </span>
+  );
+}
+
 export default function Slideshow(props) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedPainting, setSelectedPainting] = useState();
@@ -53,37 +64,40 @@ export default function Slideshow(props) {
           slidesPerView={1}
           className={styles.swiperContainer}
           navigation
-          keyboard={{
-            enabled: true,
-          }}
+          keyboard={{ enabled: true }}
           centeredSlides
           loop
         >
           {props.slides.map((slide, index) => (
             <SwiperSlide className={styles.swiperSlide} key={slide.title + "_slide"}>
-              <img
-                className={styles.swiperImage}
-                src={getOptimizedImageUrl(slide.image.url)}
-                alt={slide.title}
-                loading={index === 0 ? "eager" : "lazy"}
-                decoding="async"
-                onClick={() => handleImageClick(slide)}
-              />
+              <div className={styles.imageButton}>
+                <img
+                  className={styles.swiperImage}
+                  src={getOptimizedImageUrl(slide.image.url)}
+                  alt={slide.title}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                  onClick={() => handleImageClick(slide)}
+                />
+                <ZoomHint />
+              </div>
             </SwiperSlide>
           ))}
         </Swiper>
       </div>
       <div className={styles.mobileSlideshow}>
         {props.slides.map((slide, index) => (
-          <img
-            key={slide.title + "_slide_img"}
-            className={styles.swiperImage}
-            src={getOptimizedImageUrl(slide.image.url, 900)}
-            alt={slide.title}
-            loading={index === 0 ? "eager" : "lazy"}
-            decoding="async"
-            onClick={() => handleImageClick(slide)}
-          />
+          <div className={styles.imageButton} key={slide.title + "_slide_img"}>
+            <img
+              className={styles.swiperImage}
+              src={getOptimizedImageUrl(slide.image.url, 900)}
+              alt={slide.title}
+              loading={index === 0 ? "eager" : "lazy"}
+              decoding="async"
+              onClick={() => handleImageClick(slide)}
+            />
+            <ZoomHint />
+          </div>
         ))}
       </div>
     </>
